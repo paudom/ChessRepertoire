@@ -267,14 +267,19 @@
 <!-- Django variables for JavaScript -->
 <script>
     var playerColor = '{{ opening.color|yesno:"b,w" }}';
-    var openingName = '{{ opening.name }}';
-    var variationSlug = '{{ variation.slug }}';
+    var openingName = '{{ opening.name|escapejs }}';
+    var variationSlug = '{{ variation.slug|escapejs }}';
     var csrfToken = '{{ csrf_token }}';
-    var validateMoveUrl = '{% url "repertoire:practice_validate_move" opening.name variation.slug %}';
-    var getPositionUrl = '{% url "repertoire:practice_get_position" opening.name variation.slug %}';
-    var getHintsUrl = '{% url "repertoire:practice_get_hints" opening.name variation.slug %}';
-    var restartUrl = '{% url "repertoire:practice_restart" opening.name variation.slug %}';
-    var getStatisticsUrl = '{% url "repertoire:practice_get_statistics" opening.name variation.slug %}';
+    {% url "repertoire:practice_validate_move" opening.name variation.slug as validateMoveUrl_val %}
+    var validateMoveUrl = '{{ validateMoveUrl_val|escapejs }}';
+    {% url "repertoire:practice_get_position" opening.name variation.slug as getPositionUrl_val %}
+    var getPositionUrl = '{{ getPositionUrl_val|escapejs }}';
+    {% url "repertoire:practice_get_hints" opening.name variation.slug as getHintsUrl_val %}
+    var getHintsUrl = '{{ getHintsUrl_val|escapejs }}';
+    {% url "repertoire:practice_restart" opening.name variation.slug as restartUrl_val %}
+    var restartUrl = '{{ restartUrl_val|escapejs }}';
+    {% url "repertoire:practice_get_statistics" opening.name variation.slug as getStatisticsUrl_val %}
+    var getStatisticsUrl = '{{ getStatisticsUrl_val|escapejs }}';
 </script>
 
 <!-- Custom Practice Board Logic -->
