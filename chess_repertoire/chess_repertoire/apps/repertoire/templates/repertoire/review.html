@@ -57,13 +57,17 @@
 <!-- Django variables for JavaScript -->
 <script>
     var playerColor = '{{ opening.color|yesno:"b,w" }}';
-    var openingName = '{{ opening.name }}';
-    var variationSlug = '{{ variation.slug }}';
+    var openingName = '{{ opening.name|escapejs }}';
+    var variationSlug = '{{ variation.slug|escapejs }}';
     var csrfToken = '{{ csrf_token }}';
-    var executeMoveUrl = '{% url "repertoire:review_execute_move" opening.name variation.slug %}';
-    var undoMoveUrl = '{% url "repertoire:review_undo_move" opening.name variation.slug %}';
-    var restartUrl = '{% url "repertoire:review_restart" opening.name variation.slug %}';
-    var getPositionUrl = '{% url "repertoire:review_get_position" opening.name variation.slug %}';
+    {% url "repertoire:review_execute_move" opening.name variation.slug as executeMoveUrl_val %}
+    var executeMoveUrl = '{{ executeMoveUrl_val|escapejs }}';
+    {% url "repertoire:review_undo_move" opening.name variation.slug as undoMoveUrl_val %}
+    var undoMoveUrl = '{{ undoMoveUrl_val|escapejs }}';
+    {% url "repertoire:review_restart" opening.name variation.slug as restartUrl_val %}
+    var restartUrl = '{{ restartUrl_val|escapejs }}';
+    {% url "repertoire:review_get_position" opening.name variation.slug as getPositionUrl_val %}
+    var getPositionUrl = '{{ getPositionUrl_val|escapejs }}';
     var nagImagesPath = '{% static "repertoire/nag/" %}';
 </script>
 
